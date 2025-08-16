@@ -1,0 +1,185 @@
+{
+  "last_node_id": 5,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Hy3DLoadMesh",
+      "pos": [100, 100],
+      "size": [300, 100],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "links": [1, 2, 3],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Hy3DLoadMesh"
+      },
+      "widgets_values": ["example_model.glb"]
+    },
+    {
+      "id": 2,
+      "type": "DafajaMeshInfo", 
+      "pos": [450, 100],
+      "size": [250, 150],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH", 
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "vertices",
+          "type": "INT",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "faces", 
+          "type": "INT",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "volume",
+          "type": "FLOAT",
+          "links": [],
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DafajaMeshInfo"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 3,
+      "type": "DafajaSTLValidator",
+      "pos": [450, 300],
+      "size": [300, 200],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "links": [4],
+          "slot_index": 0
+        },
+        {
+          "name": "is_valid",
+          "type": "BOOLEAN",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "validation_report",
+          "type": "STRING", 
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DafajaSTLValidator"
+      },
+      "widgets_values": [true, true, true]
+    },
+    {
+      "id": 4,
+      "type": "DafajaExportSTL",
+      "pos": [800, 300],
+      "size": [300, 150],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stl_path",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DafajaExportSTL"
+      },
+      "widgets_values": ["3D/my_exported_mesh", true]
+    },
+    {
+      "id": 5,
+      "type": "DafajaExportSTL",
+      "pos": [800, 500],
+      "size": [300, 150],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stl_path",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DafajaExportSTL"
+      },
+      "widgets_values": ["3D/my_binary_mesh", true]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "TRIMESH"],
+    [2, 1, 0, 3, 0, "TRIMESH"],
+    [3, 1, 0, 5, 0, "TRIMESH"],
+    [4, 3, 0, 4, 0, "TRIMESH"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.0,
+      "offset": [0, 0]
+    }
+  },
+  "version": 0.4
+}

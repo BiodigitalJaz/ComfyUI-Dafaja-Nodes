@@ -1,0 +1,13 @@
+# Dependencies for ComfyUI-Dafaja-Nodes
+# Most dependencies should already be available through other ComfyUI nodes
+
+# Core dependencies (usually already installed)
+numpy>=1.19.0
+trimesh>=3.15.0
+
+# Note: trimesh.transformations module is included with trimesh
+
+# Optional dependencies for enhanced functionality
+# (uncomment if needed)
+# scipy>=1.7.0
+# networkx>=2.6.0

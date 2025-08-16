@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comfyui-dafaja-nodes"
+version = "1.0.0"
+description = "Custom ComfyUI nodes for 3D mesh processing and STL export"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [
+    {name = "Dafaja", email = ""},
+]
+keywords = ["comfyui", "3d", "mesh", "stl", "export"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+dependencies = [
+    "numpy>=1.19.0",
+    "trimesh>=3.15.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/dafaja/ComfyUI-Dafaja-Nodes"
+Repository = "https://github.com/dafaja/ComfyUI-Dafaja-Nodes"
+Issues = "https://github.com/dafaja/ComfyUI-Dafaja-Nodes/issues"
+
+[tool.setuptools]
+packages = ["comfyui_dafaja_nodes"]
+
+[tool.setuptools.package-dir]
+comfyui_dafaja_nodes = "."
